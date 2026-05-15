@@ -89,9 +89,15 @@ section chorus {
 }
 ```
 
+**Tuplets (melody / bass):** `num:den[ … ]` — **num** **slots** spanning **den** quarter-note beats (integer or decimal, e.g. `5:2.5`). Each slot is either a note (or chord of durations via `*` repeat, e.g. `Ce4*2` for two eighths in one slot) or a **nested** tuplet `nsub:dsub[ … ]` that fills one slot. Time is split across slots in proportion to their **notated** durations (quarter = 1, whole = 4, etc.); within a slot, time splits across inner notes the same way. Example: `3:2[ C4 D4 E4 ]` is a triplet in two beats (equal slots → each 2/3 beat). Example: `3:2[ Cw4 Ce4 Ce4 ]` uses proportional weights (whole vs eighths). **Shorthand** when the tuplet is only repeated identical notes: `3:2[ C4*3 ]` matches `3:2[ C4 C4 C4 ]`. Nested: `3:2[ 5:4[ C4 D4 E4 F4 G4 ] C4 C4 ]`.
+
+**Ties:** suffix **`^`** after the note (before `+Nms` if both), or a standalone **`=`** between notes: `C4^ C4` or `C4 = C4` → one attack, duration of both (same pitch and octave). `C4^+10ms` is valid; `C4+10ms^` is not. Rests cannot tie.
+
 ### Notes
 
-Format: `<pitch>[#|b][d][w|h|e|s|t]<octave>[.stc|.acc|.ten][:<velocity>]`
+Format: `<pitch>[#|b][d][w|h|e|s|t|tq|ts]<octave>[.stc|.acc|.ten][:<velocity>][^][+Nms]`
+
+The `+Nms` suffix (if used) comes after an optional `^` tie marker: write `C4^+12ms`, not `C4+12ms^`. It shifts onset in milliseconds; grid spacing still follows the written duration (or tuplet slot).
 
 ```
 C4          C, octave 4, quarter note (default)
@@ -101,8 +107,15 @@ Cw4         C, octave 4, whole note
 Ch4         C, octave 4, half note
 Ce4         C, octave 4, eighth note
 Cs4         C, octave 4, sixteenth note
+Ct4         C, octave 4, triplet eighth (⅓ beat)
+Ctq4        C, octave 4, triplet quarter (⅔ beat)
+Cts4        C, octave 4, triplet sixteenth (⅙ beat)
 Cd4         C, octave 4, dotted quarter (1.5× duration)
 Cdh4        C, octave 4, dotted half
+C4^         C4 tied into the next note if same pitch (see Ties above)
+C4 = C4     same tie using `=` between notes
+C4+12ms     C4, onset 12 ms late (melody/bass, no tie)
+C4^+12ms    same with tie into the next note
 R           quarter rest
 Re          eighth rest
 ```
@@ -114,7 +127,9 @@ Re          eighth rest
 | `h` | 2.0 — half |
 | `e` | 0.5 — eighth |
 | `s` | 0.25 — sixteenth |
-| `t` | 0.333 — triplet eighth |
+| `t` | 0.333… — triplet eighth |
+| `tq` | 0.666… — triplet quarter |
+| `ts` | 0.166… — triplet sixteenth |
 | `d` prefix | 1.5× the base duration |
 
 **Articulations** (suffix after octave):
@@ -134,7 +149,7 @@ C4:80       quarter C4, velocity 80 (0–127)
 
 ### Chords
 
-Chords are written by name and separated by `|` (visual only — not a time operator).
+Chords are written by name and separated by `|` (visual only — not a time operator). By default each chord lasts **4 beats** (one notated whole note in 4/4). Override with **`@beats`** (integer or decimal), e.g. `C@2` (half note), `F@1.5`, `G7@0.5`. Works with arpeggio suffixes: `Am:arp_up@1`.
 
 ```
 C       C major
@@ -215,7 +230,10 @@ src/
   main.rs           CLI
 
 examples/
-  jingle_bells/     Jingle Bells
+  jingle_bells/         Jingle Bells
+  nested_tuplet_demo/   tuplas aninhadas (3:2 + 5:4)
+  ode_to_joy/           Beethoven — tema da 9ª Sinfonia (Ode à Alegria)
+  brazil_inspired/      progressive house original (vibe deadmau5-era, não cover)
 
 bin/
   sonara            Pre-compiled binary (Linux/macOS)
