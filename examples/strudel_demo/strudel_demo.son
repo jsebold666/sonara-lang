@@ -1,0 +1,94 @@
+// strudel_demo.son — Demonstração das features estilo Strudel
+//
+// Features:
+//   kick(3,8)    — Ritmo euclidiano: 3 kicks em 8 slots (= 4 beats)
+//   hihat(5,8)   — 5 hihats em 8 slots (toca paralelo ao kick)
+//   snare(2,8)   — 2 snares em 8 slots (toca paralelo)
+//   C4*3         — Repete a nota 3 vezes inline
+//   C2*4         — Bass repetido 4 vezes
+//   repeat 4     — Section toca 4 vezes consecutivas
+//   C4:80~15     — Velocity 80 com variação ±15 (humanização)
+
+tempo 128
+scale G_minor
+
+
+// ========================================================
+// SEÇÃO 1 — Groove Euclidiano Puro
+// 3 tracks de drums paralelas (kick + hihat + snare)
+// repeat 4 = toca 4 vezes = 16 seconds @ 128bpm
+// ========================================================
+section groove {
+    repeat 4
+
+    chords { Gm Eb Bb F }
+
+    // Bass: notas repetidas com *N
+    bass { G2*2 Eb2*2 Bb2*2 F2*2 }
+
+    // Melody: variação de velocity humanizada com ~
+    melody {
+        D5:90~15 C5:80~10 Bb4:85~12 G4:70~8
+        R Bb4:88~10 D5:95~20 Eb5:90~15
+        F5:100~5 Eb5:85~12 D5:80~10 Bb4:75~15
+        Gh5.ten:80~8 Rh
+    }
+
+    // Drums euclidianos — 3 tracks paralelas
+    // Cada track começa em t=0 e toca seus hits nas posições euclidianas
+    drums { kick(3,8) }       // k . . k . . k .
+    drums { hihat(5,8) }      // h . h . h h . h
+    drums { snare(2,8) }      // s . . . s . . .
+}
+
+
+// ========================================================
+// SEÇÃO 2 — Breakdown: Melodia com *N + Euclidianos assimétricos
+// ========================================================
+section breakdown {
+    repeat 2
+
+    chords { Dm Bb F C }
+
+    // Bass com half notes repetidas
+    bass { Dh2*2 Bbh2*2 Fh2*2 Ch2*2 }
+
+    melody {
+        // Melodia Titanium-like com repeat
+        F4.acc*2 E4 D4
+        R F4 F4.acc E4
+        G4.acc A4 Bb4 A4
+        Fh4.ten Rh
+    }
+
+    // E(5,8) para kick = groove mais denso
+    drums { kick(5,8) }       // k . k . k k . k
+    drums { hihat(3,8) }      // h . . h . . h .
+}
+
+
+// ========================================================
+// SEÇÃO 3 — Drop: Máxima energia
+// E(7,8) = quase todos os beats com kick
+// ========================================================
+section drop {
+    repeat 2
+
+    chords { Gm Eb Bb F }
+
+    // Bass agressivo: staccato + accent + repeat
+    bass { G2.acc*4 Eb2.acc*4 Bb2.acc*4 F2.acc*4 }
+
+    melody {
+        // Runs de semicolcheias com velocity variada
+        Gs5:100~10*2 Fs5:95~12 Eb5:90~15
+        D5:85~10 C5:80~8 Bb4:75~12*2
+        G4.acc:95~5 Bb4.acc:90~8 D5.acc:95~10 F5.acc:100~5
+        Gh5.ten:85~10 Rh
+    }
+
+    // E(7,8) = groove ultra-denso + snare on 2 e 4
+    drums { kick(7,8) }       // k . k k k . k k  (quase todos)
+    drums { snare(2,8) }      // s . . . s . . .
+    drums { hihat(5,8,2) }    // hihat euclidiano com rotação 2
+}

@@ -2,6 +2,8 @@ mod ast;
 mod lexer;
 mod parser;
 mod preprocessor;
+#[allow(dead_code)]
+mod transpiler;
 mod transpiler_nrt;
 mod runner;
 
@@ -66,7 +68,8 @@ fn compile_to_wav(input: &str, wav_path: &str, cache_dir: &str) -> Result<ast::S
     let render_script = format!("{}/.render_{}.scd", cache_dir, stem);
     let abs_wav = absolute_path(wav_path);
 
-    let sc = transpiler_nrt::transpile_nrt(&song, &abs_wav);
+    let sc = transpiler_nrt::transpile_nrt(&song, &abs_wav)
+        .map_err(|e| format!("Transpile error: {}", e))?;
     fs::write(&render_script, sc).map_err(|e| format!("Cannot write render script: {}", e))?;
 
     runner::run_sclang(&render_script)?;
@@ -240,7 +243,11 @@ fn print_help() {
     println!("    A4:64       quarter note with velocity 64 (0-127)");
     println!("    R / Re      rest (quarter / eighth)");
     println!();
-    println!("  Durations:  w=whole  h=half  (default)=quarter  e=eighth  t=triplet-eighth");
+    println!("  Durations:  w h (default)=quarter  e eighth  s sixteenth  t triplet-8th  tq triplet-quarter  ts triplet-16th");
+    println!("  Chords:     name[@beats]  e.g. C@2  Am@1.5  (default @4 whole notes)");
+    println!("  Note time:  ...+Nms after note  e.g. C4+12ms (melody/bass onset shift)");
+    println!("  Tie:        C4^ same pitch, or C4 = C4 — one attack, summed duration (C4^+10ms ok; C4+10ms^ not)");
+    println!("  Tuplet:     num:den[ slots ] — equal or proportional by duration; nest num:den[...]; shorthand 3:2[ C4*3 ]");
     println!("  Drums:      kick  snare  hihat  rest");
 }
 

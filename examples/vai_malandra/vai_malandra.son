@@ -1,0 +1,183 @@
+// Vai Malandra — inspirado em Anitta feat. Mc Zaac, Maejor (2017)
+// Tom: Sol menor (G minor) | 130 BPM | Funk Carioca / Baile Funk
+//
+// Progressão: Gm - Eb - Bb - F (i - VI - III - VII em sol menor)
+// Padrão de bateria: tamborzão com kick forte no 1, snare no 3
+// "Vai malandra vai, vai, vai vai vai"
+
+tempo 130
+scale G_minor
+
+
+// ================================================================
+// INTRO — Groove de funk carioca, apresenta o ritmo
+// ================================================================
+section intro {
+    chords { Gm Eb Bb F }
+
+    bass { Gw2 Ebw2 Bbw2 Fw2 }
+
+    melody {
+        // tema de abertura ascendente
+        G4 Bb4 C5 D5
+        Eb5 D5 C5 Bb4
+        G4 Bb4 D5 F5
+        Dh5.ten Rh
+    }
+
+    // tamborzão: kick forte no 1, hihat sincopado, snare no 3
+    drums {
+        kick:95 hihat:60+4ms snare:80+2ms hihat:55+7ms
+        kick:92 hihat:62 snare:78+3ms hihat:57+6ms
+        kick:95 hihat:60+5ms snare:80+2ms hihat:55+8ms
+        kick:92 hihat:62 snare:78+4ms hihat:57+5ms
+    }
+}
+
+
+// ================================================================
+// VERSO — "Oi, você aí, parado nessa esquina"
+// ================================================================
+section verso {
+    chords { Gm Eb Bb F Gm Eb Bb F }
+
+    // Bass de funk: semínima pontuada + colcheia = bounce sincopado
+    bass {
+        Gd2 Ge2 Gd2 Ge2
+        Ebd2 Ebe2 Ebd2 Ebe2
+        Bbd2 Bbe2 Bbd2 Bbe2
+        Fd2 Fe2 Fd2 Fe2
+        Gd2 Ge2 Gd2 Ge2
+        Ebd2 Ebe2 Ebd2 Ebe2
+        Bbd2 Bbe2 Bbd2 Bbe2
+        Fd2 Fe2 Fd2 Fe2
+    }
+
+    melody {
+        // "Oi você aí, parado nessa esquina"
+        D5.acc D5 C5 Bb4
+        R Bb4 C5 D5
+        // "o que você quer é ficar"
+        Eb5.acc D5 C5 Bb4
+        Gh4.ten Rh
+
+        // segunda estrofe — subindo um tom
+        D5.acc D5 C5 Bb4
+        R Bb4 C5 Eb5
+        F5.acc Eb5 D5 C5
+        Bbh4.ten Rh
+    }
+
+    // tamborzão com humanização nos hihats
+    drums {
+        kick:95 hihat:62+4ms snare:82+2ms hihat:58+8ms
+        kick:92 hihat:64 snare:80+3ms hihat:60+6ms
+        kick:95 hihat:62+5ms snare:82+2ms hihat:58+9ms
+        kick:92 hihat:64 snare:80+4ms hihat:60+7ms
+        kick:95 hihat:62+4ms snare:82+2ms hihat:58+8ms
+        kick:92 hihat:64 snare:80+3ms hihat:60+6ms
+        kick:95 hihat:62+5ms snare:82+2ms hihat:58+9ms
+        kick:92 hihat:64 snare:80+4ms hihat:60+7ms
+    }
+}
+
+
+// ================================================================
+// REFRÃO — "Vai malandra vai, vai, vai, vai, vai"
+// Melodia: D5 desce Gm → Eb sobe → Bb vira pico → F resolve
+// ================================================================
+section refrão {
+    chords { Gm Eb Bb F Gm Eb Bb F }
+
+    bass {
+        Gd2 Ge2 Gd2 Ge2
+        Ebd2 Ebe2 Ebd2 Ebe2
+        Bbd2 Bbe2 Bbd2 Bbe2
+        Fd2 Fe2 Fd2 Fe2
+        Gd2 Ge2 Gd2 Ge2
+        Ebd2 Ebe2 Ebd2 Ebe2
+        Bbd2 Bbe2 Bbd2 Bbe2
+        Fd2 Fe2 Fd2 Fe2
+    }
+
+    melody {
+        // "Vai ma-lan-dra vai" — desce de D5
+        D5.acc C5 Bb4 G4
+        // "vai vai vai" — sobe pelo Eb
+        Eb4.acc F4 G4 Bb4
+        // "vai malandra" — chega no D5 com força
+        D5.acc D5.stc C5.stc C5.stc
+        // resolve: F5 sustentado (pico do refrão)
+        Fh5.ten Rh
+
+        // segundo refrão — mais intenso
+        D5.acc C5 Bb4 G4
+        Eb4.acc F4 G4 Bb4
+        D5.acc Eb5.acc F5.acc G5.acc
+        // G5 sustentado = ápice absoluto
+        Gh5.ten Rh
+    }
+
+    drums {
+        kick:100 hihat:65+4ms snare:88+2ms hihat:62+8ms
+        kick:97 hihat:67 snare:86+3ms hihat:64+6ms
+        kick:100 hihat:65+5ms snare:88+2ms hihat:62+9ms
+        kick:97 hihat:67 snare:86+4ms hihat:64+7ms
+        kick:100 hihat:65+4ms snare:90+2ms hihat:62+8ms
+        kick:98 hihat:67 snare:88+3ms hihat:64+6ms
+        kick:100 hihat:65+5ms snare:90+2ms hihat:62+9ms
+        kick:98 hihat:67 snare:88+4ms hihat:64+7ms
+    }
+}
+
+
+// ================================================================
+// FUNK BREAK — Só bass e drums, dá espaço pro DJ
+// ================================================================
+section funk_break {
+    chords { Gm Eb Bb F }
+
+    // Bass agressivo: accent + staccato = golpe funk
+    bass {
+        G2.acc G2.stc G2.acc G2.stc
+        Eb2.acc Eb2.stc Eb2.acc Eb2.stc
+        Bb2.acc Bb2.stc Bb2.acc Bb2.stc
+        F2.acc F2.stc F2.acc F2.stc
+    }
+
+    // sem melodia — só o groove puro
+
+    // tamborzão pesado no break
+    drums {
+        kick:100 snare:92+2ms kick:100 snare:88+3ms
+        kick:100 snare:94+2ms kick:100 snare:90+3ms
+        kick:100 snare:92+2ms kick:100 snare:88+3ms
+        kick:100 snare:94+2ms kick:100 snare:90+3ms
+    }
+}
+
+
+// ================================================================
+// FINAL — Refrão + fade gradual
+// ================================================================
+section final {
+    chords { Gm Eb Bb F }
+
+    bass { Gw2 Ebw2 Bbw2 Fw2 }
+
+    melody {
+        // "Vai malandra" — versão suave final
+        Dh5.ten Rh
+        Bbh4.ten Rh
+        Gh4.ten Rh
+        Dh4.ten Rh
+    }
+
+    // fade out
+    drums {
+        kick:80 hihat:52+4ms snare:72+2ms hihat:48+7ms
+        kick:60 hihat:40+3ms snare:55+3ms hihat:38+6ms
+        kick:40 hihat:28+4ms snare:38+2ms hihat:25+5ms
+        kick:20 hihat:15+3ms snare:20+3ms hihat:12+8ms
+    }
+}

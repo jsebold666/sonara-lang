@@ -91,23 +91,46 @@ section chorus {
 
 ### Notes
 
-Notes are written as `<pitch><octave>` with an optional accidental and duration suffix.
+Format: `<pitch>[#|b][d][w|h|e|s|t]<octave>[.stc|.acc|.ten][:<velocity>]`
 
 ```
-C4      C, octave 4, quarter note (default)
-F#3     F sharp, octave 3
-Bb4     B flat, octave 4
-Ew4     E, octave 4, whole note
-Eh4     E, octave 4, half note
-Ee4     E, octave 4, eighth note
+C4          C, octave 4, quarter note (default)
+F#3         F sharp, octave 3
+Bb4         B flat, octave 4
+Cw4         C, octave 4, whole note
+Ch4         C, octave 4, half note
+Ce4         C, octave 4, eighth note
+Cs4         C, octave 4, sixteenth note
+Cd4         C, octave 4, dotted quarter (1.5× duration)
+Cdh4        C, octave 4, dotted half
+R           quarter rest
+Re          eighth rest
 ```
 
-| Suffix | Duration |
-|--------|----------|
-| *(none)* | Quarter |
-| `w` | Whole |
-| `h` | Half |
-| `e` | Eighth |
+| Duration suffix | Beats |
+|-----------------|-------|
+| *(none)* | 1.0 — quarter |
+| `w` | 4.0 — whole |
+| `h` | 2.0 — half |
+| `e` | 0.5 — eighth |
+| `s` | 0.25 — sixteenth |
+| `t` | 0.333 — triplet eighth |
+| `d` prefix | 1.5× the base duration |
+
+**Articulations** (suffix after octave):
+
+```
+C4.stc      staccato  — sounds 50% of the note's duration
+C4.acc      accent    — velocity +20 (capped at 127)
+C4.ten      tenuto    — sounds 100% of the note's duration
+C4.acc:80   accent with explicit velocity 80
+```
+
+**Velocity:**
+
+```
+C4:80       quarter C4, velocity 80 (0–127)
+```
 
 ### Chords
 
@@ -125,10 +148,12 @@ Dm7     D minor 7th
 ### Drums
 
 ```
-kick    bass drum
-snare   snare drum
-hihat   hi-hat
-_       rest
+kick          bass drum (default velocity)
+kick:90       bass drum, velocity 90
+snare:65      snare, velocity 65
+hihat+5ms     hi-hat with 5 ms humanization offset
+kick:80+3ms   velocity + timing offset combined
+_             rest
 ```
 
 ### Sections
@@ -201,7 +226,35 @@ output/             Generated files (gitignored)
 
 ---
 
-## Building from Source
+## Desenvolvimento Local (rodar a partir do código-fonte)
+
+**Setup completo em um comando:**
+
+```bash
+./dev-setup.sh
+```
+
+O script instala automaticamente Rust, SuperCollider e FFmpeg, compila o projeto e valida os exemplos. Funciona em macOS (Homebrew) e Linux (apt / dnf / pacman).
+
+**Após o setup, fluxo de trabalho:**
+
+```bash
+# Após editar qualquer arquivo .rs:
+cargo build --release
+
+# Rodar todos os testes unitários:
+cargo test
+
+# Validar sintaxe de um .son (sem renderizar):
+sonara test examples/asa_branca/asa_branca.son
+
+# Renderizar diretamente com cargo (sem instalar):
+cargo run -- build examples/asa_branca/asa_branca.son
+cargo run -- play  examples/asa_branca/asa_branca.son
+cargo run -- test  examples/asa_branca/asa_branca.son
+```
+
+## Building from Source (manual)
 
 Requires [Rust](https://rustup.rs).
 

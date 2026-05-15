@@ -1,0 +1,141 @@
+// beat_only.son — Pure Beat Track (sem melodia, sem harmonia)
+// Estilo: Techno / Club / DJ Set
+// 138 BPM — ritmos euclidianos, micro-timing, velocity humanizada
+//
+// Estrutura de DJ set:
+//   intro       → hihat suave, sem kick
+//   pre_drop    → kick entra, tensão cresce
+//   drop        → 4-on-the-floor máximo
+//   breakdown   → só snare + hihat, respiro
+//   drop_2      → kick euclidiano denso, mais pesado
+//   outro       → fade gradual
+
+tempo 138
+
+
+// ============================================================
+// INTRO — só triângulo/hihat, kick ainda não entrou
+// ============================================================
+section intro {
+    repeat 4
+
+    // hihat constante E(7,8) = quase todos os slots
+    drums { hihat(7,8) }
+
+    // snare esparso para dar caráter
+    drums { snare(1,8) }
+}
+
+
+// ============================================================
+// PRE-DROP — kick entra com E(3,8), tensão aumenta
+// ============================================================
+section pre_drop {
+    repeat 2
+
+    drums { kick(3,8) }        // k . . k . . k .
+    drums { hihat(7,8) }       // h . h h . h h h
+    drums { snare(2,8) }       // s . . . s . . .
+}
+
+section pre_drop_build {
+    repeat 2
+
+    // kick fica mais denso E(5,8)
+    drums { kick(5,8) }        // k . k . k k . k
+    drums { hihat(7,8) }
+    drums { snare(2,8) }
+    // sub-kick com velocity baixa, cria camada
+    drums { kick:40~10(3,8,4) }   // rotação 4 → padrão deslocado, suave
+}
+
+
+// ============================================================
+// DROP — 4-on-the-floor puro, máxima energia
+// ============================================================
+section drop {
+    repeat 4
+
+    // kick em todo beat = E(4,8) — clássico 4-on-the-floor
+    drums { kick:100~5 kick:95~8 kick:100~5 kick:95~8 }
+
+    // snare no 2 e no 4
+    drums { snare(2,8,4) }     // rotação 4 coloca snare em posição 4 e 8
+
+    // hihat ultra-denso E(7,8) com humanização
+    drums { hihat:65~12(7,8) }
+
+    // kick extra com velocity baixa nos off-beats (camada de profundidade)
+    drums { kick:45~15(3,8,2) }
+}
+
+
+// ============================================================
+// BREAKDOWN — respiro, só snare + hihat esparso
+// ============================================================
+section breakdown {
+    repeat 2
+
+    // snare dominante com velocity alta e variação humana
+    drums { snare:85~15 snare:75~20 snare:88~10 snare:70~18 }
+
+    // hihat muito suave, esparso E(3,8)
+    drums { hihat:30~8(3,8) }
+}
+
+section breakdown_2 {
+    repeat 2
+
+    // snare ainda mais dramático
+    drums { snare:90~10 snare:70~15 snare:85~8 snare:65~20 }
+
+    // hihat com timing humanizado (micro-offset via velocity_variance)
+    drums { hihat:40~12(5,8,1) }
+
+    // kick muito suave aparece no final do breakdown
+    drums { kick:35~15(1,8) }
+}
+
+
+// ============================================================
+// DROP 2 — mais pesado que o primeiro, E(7,8) no kick
+// ============================================================
+section drop_2 {
+    repeat 4
+
+    // kick quase em todo beat — muito pesado
+    drums { kick:100~3(7,8) }    // k . k k k . k k  (7 de 8)
+
+    // snare em contraste
+    drums { snare:85~10(2,8,4) }
+
+    // hihat triplet-feel E(5,8)
+    drums { hihat:70~15(5,8) }
+
+    // kick de sub-frequência em camada extra
+    drums { kick:50~20(3,8,1) }
+}
+
+
+// ============================================================
+// OUTRO — fade out gradual via velocity decrescente
+// ============================================================
+section outro_1 {
+    repeat 2
+    drums { kick:80~5(4,8) }
+    drums { snare:65~15(2,8,4) }
+    drums { hihat:55~12(5,8) }
+}
+
+section outro_2 {
+    repeat 2
+    drums { kick:55~10(3,8) }
+    drums { snare:45~15(2,8,4) }
+    drums { hihat:40~12(5,8) }
+}
+
+section outro_3 {
+    repeat 2
+    drums { kick:30~8(2,8) }
+    drums { hihat:25~10(3,8) }
+}

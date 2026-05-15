@@ -1,0 +1,168 @@
+// Asa Branca — Luiz Gonzaga & Humberto Teixeira (1947, domínio público)
+// Tom: Sol maior (G major) | Ritmo: Baião | 110 BPM
+//
+// Features da Fase 1 em uso:
+//   Notas pontuadas  — bass com padrão dotted-quarter + eighth (groove de baião)
+//   Accent  (.acc)   — tempos fortes da melodia
+//   Tenuto  (.ten)   — notas longas expressivas
+//   Staccato(.stc)   — ornamentos rítmicos no refrão
+//   Drum velocity    — kick:90, hihat:58 (dinâmica da zabumba e triângulo)
+//   Drum timing      — hihat+5ms (humanização do triângulo)
+
+tempo 110
+scale G_major
+
+
+// ================================================================
+// VERSO — "Quando o'iá a terra ardendo / Como a brasa de fogueira"
+// ================================================================
+section verso {
+    chords { G D G D G D G D }
+
+    // Baião: semínima pontuada (1.5 beats) + colcheia (0.5 beats) = 2 beats/par
+    // Gd2 = G dotted quarter octave 2
+    // De3 = D eighth note octave 3
+    bass {
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+    }
+
+    melody {
+        // "Quando o'iá a terra ardendo"
+        // .acc no G4 de abertura: tempo forte do baião
+        G4.acc A4 B4 D5
+        D5 D5 E5.acc D5
+
+        // pausa expressiva + nota longa com tenuto
+        Bh4.ten Rh
+
+        // silêncio para o próximo verso
+        R R R R
+
+        // "Como a brasa de fogueira"
+        D5 D5 E5.acc D5
+
+        // frase descendente: B–A–B longa
+        // Bh4.ten = mínima B4 com tenuto (sustenta 100%)
+        B4 A4 Bh4.ten
+
+        // resolve em G, sobe para E, desce para D longa
+        G4.ten E4 Dh4
+
+        // pausa final do verso
+        R R R R
+    }
+
+    // Zabumba (kick) no 1 e no 3
+    // Triângulo (hihat) no 2 e no 4 com micro-timing humanizado
+    // Kick mais forte no tempo 1 (:90) que no 3 (:78)
+    drums {
+        kick:90 hihat:58+5ms kick:78 hihat:52+8ms
+        kick:88 hihat:60 kick:76 hihat:50+7ms
+        kick:90 hihat:58+4ms kick:78 hihat:52+9ms
+        kick:88 hihat:60 kick:76 hihat:50+6ms
+        kick:90 hihat:58+5ms kick:78 hihat:52+8ms
+        kick:88 hihat:60 kick:76 hihat:50+7ms
+        kick:90 hihat:58+4ms kick:78 hihat:52+9ms
+        kick:85 hihat:57 kick:74 hihat:48+8ms
+    }
+}
+
+
+// ================================================================
+// REFRÃO — "Que braseiro, que fornaia / Eu perguntei a Deus do céu"
+// ================================================================
+section refrão {
+    chords { C G D G C G D G }
+
+    // Bass sobe para Cd3 nos acordes de C (região mais alta)
+    bass {
+        Cd3 Ge3 Cd3 Ge3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Cd3 Ge3 Cd3 Ge3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+    }
+
+    melody {
+        // "Que braseiro, que fornaia"
+        // D5 de abertura forte (.acc), frase desce G4
+        D5.acc B4 A4 G4
+
+        // sobe para E5 forte, resolve na mínima G4 sustentada
+        // Gh4.ten = G mínima octave 4 com tenuto
+        E5.acc D5 Gh4.ten
+
+        // "Nem um pé de piaçava"
+        D5.acc D5 B4 A4
+
+        // nota inteira G4 finaliza a primeira metade
+        Gw4
+
+        // "Eu perguntei a Deus do céu, ai"
+        // Retoma o motivo do verso, mais intenso
+        G4.acc A4 B4 D5
+        E5.acc D5 B4 A4
+
+        // "Por que tamanha judiação"
+        // .stc = staccato nas duas colcheias rítmicas
+        // .acc = acento de chegada no B4
+        G4.stc G4.stc B4.acc A4
+
+        // fecha o refrão em G inteiro
+        Gw4
+    }
+
+    // Refrão mais intenso: kick ganha +5 de velocity em relação ao verso
+    drums {
+        kick:95 hihat:62+5ms kick:85 hihat:56+8ms
+        kick:92 hihat:64 kick:82 hihat:54+7ms
+        kick:95 hihat:62+4ms kick:85 hihat:56+9ms
+        kick:90 hihat:64 kick:80 hihat:52+6ms
+        kick:95 hihat:62+5ms kick:85 hihat:56+8ms
+        kick:92 hihat:64 kick:82 hihat:54+7ms
+        kick:95 hihat:62+4ms kick:85 hihat:56+9ms
+        kick:90 hihat:60 kick:80 hihat:50+8ms
+    }
+}
+
+
+// ================================================================
+// VERSO 2 — Repetição instrumental (só bass + drums, sem melodia)
+// Demonstra como seções podem ser usadas só com acompanhamento
+// ================================================================
+section verso_instrumental {
+    chords { G D G D G D G D }
+
+    bass {
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Dd2 Ae3 Dd2 Ae3
+        Gd2 De3 Gd2 De3
+        Gd2 Ge3 Gd2 Ge3
+    }
+
+    // Diminuindo a dinâmica (fade out simulado com velocity menor)
+    drums {
+        kick:80 hihat:50+5ms kick:68 hihat:45+8ms
+        kick:78 hihat:52 kick:66 hihat:43+7ms
+        kick:75 hihat:48+4ms kick:64 hihat:42+9ms
+        kick:72 hihat:50 kick:62 hihat:40+6ms
+        kick:68 hihat:46+5ms kick:58 hihat:38+8ms
+        kick:64 hihat:44 kick:55 hihat:36+7ms
+        kick:60 hihat:42+4ms kick:50 hihat:34+9ms
+        kick:55 hihat:40 kick:45 hihat:32+8ms
+    }
+}

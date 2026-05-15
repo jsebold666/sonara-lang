@@ -1,0 +1,246 @@
+// Titanium — inspirado em David Guetta feat. Sia (2011)
+// Tom: Fá maior (F major) | 126 BPM | Big Room House
+//
+// Progressão original: F - C - Dm - Bb (I - V - vi - IV em F maior)
+// Melodia: "You shoot me down but I won't fall, I am titanium"
+
+tempo 126
+scale F_major
+
+
+// ================================================================
+// INTRO — Arpejo ascendente característico do Titanium
+// F A C / C E G / D F A / Bb D F em semicolcheias
+// ================================================================
+section intro {
+    chords { F C Dm Bb }
+
+    bass { Fw2 Cw2 Dw2 Bbw2 }
+
+    melody {
+        // F (F A C F): arpejo ascendente x4 = 4 beats
+        Fs3 As3 Cs4 Fs4  Fs3 As3 Cs4 Fs4  Fs3 As3 Cs4 Fs4  Fs3 As3 Cs4 Fs4
+        // C (C E G C): arpejo ascendente x4
+        Cs4 Es4 Gs4 Cs5  Cs4 Es4 Gs4 Cs5  Cs4 Es4 Gs4 Cs5  Cs4 Es4 Gs4 Cs5
+        // Dm (D F A D): arpejo ascendente x4
+        Ds4 Fs4 As4 Ds5  Ds4 Fs4 As4 Ds5  Ds4 Fs4 As4 Ds5  Ds4 Fs4 As4 Ds5
+        // Bb (Bb D F Bb): arpejo ascendente x4
+        Bbs3 Ds4 Fs4 Bbs4  Bbs3 Ds4 Fs4 Bbs4  Bbs3 Ds4 Fs4 Bbs4  Bbs3 Ds4 Fs4 Bbs4
+    }
+
+    drums {
+        kick:80 hihat:52+3ms kick:70 hihat:48+5ms
+        kick:80 hihat:52+4ms kick:70 hihat:48+6ms
+        kick:80 hihat:52+3ms kick:70 hihat:48+7ms
+        kick:80 hihat:52+4ms kick:70 hihat:48+5ms
+    }
+}
+
+
+// ================================================================
+// VERSO — "I'm bulletproof, nothing to lose / Fire away"
+// ================================================================
+section verso {
+    chords { F C Dm Bb F C Dm Bb }
+
+    // Bassline com groove: semínima pontuada + colcheia
+    bass {
+        Fd2 Fe2 Fd2 Fe2
+        Cd2 Ce2 Cd2 Ce2
+        Dd2 De2 Dd2 De2
+        Bbd2 Bbe2 Bbd2 Bbe2
+        Fd2 Fe2 Fd2 Fe2
+        Cd2 Ce2 Cd2 Ce2
+        Dd2 De2 Dd2 De2
+        Bbd2 Bbe2 Bbd2 Bbe2
+    }
+
+    melody {
+        // "I'm bulletproof nothing to lose"
+        A4 A4 G4 F4
+        // "Fire away, fire away"
+        R E4 F4 G4
+        // "Ricochet, you take your aim"
+        A4.acc A4 Bb4 A4
+        // "Fire away..." sustenta
+        Fh4.ten Rh
+
+        // segunda estrofe — sobe gradualmente
+        A4 A4 G4 F4
+        R E4 F4 G4
+        G4.acc A4 Bb4.acc C5
+        // nota mais alta antes do refrão
+        Dh5.ten Rh
+    }
+
+    drums {
+        kick:88 hihat:58+4ms snare:78+2ms hihat:53+7ms
+        kick:86 hihat:60 snare:76+3ms hihat:56+6ms
+        kick:88 hihat:58+5ms snare:78+2ms hihat:53+8ms
+        kick:86 hihat:60 snare:76+4ms hihat:56+5ms
+        kick:88 hihat:58+4ms snare:78+2ms hihat:53+7ms
+        kick:86 hihat:60 snare:76+3ms hihat:56+6ms
+        kick:88 hihat:58+5ms snare:78+2ms hihat:53+8ms
+        kick:86 hihat:60 snare:76+4ms hihat:56+5ms
+    }
+}
+
+
+// ================================================================
+// REFRÃO — "You shoot me down but I won't fall, I am Titanium"
+// Melodia: C5 desce até G4 ("shoot me down") →
+//          sobe de volta ("won't fall") →
+//          D5 sustentado ("Titanium") = nota mais icônica
+// ================================================================
+section refrão {
+    chords { F C Dm Bb F C Dm Bb }
+
+    bass {
+        Fd2 Fe2 Fd2 Fe2
+        Cd2 Ce2 Cd2 Ce2
+        Dd2 De2 Dd2 De2
+        Bbd2 Bbe2 Bbd2 Bbe2
+        Fd2 Fe2 Fd2 Fe2
+        Cd2 Ce2 Cd2 Ce2
+        Dd2 De2 Dd2 De2
+        Bbd2 Bbe2 Bbd2 Bbe2
+    }
+
+    melody {
+        // "You shoot me down"  — desce de C5 até G4
+        C5.acc Bb4 A4 G4
+        // "but I won't fall"   — sobe novamente
+        R G4 A4 Bb4
+        // "I am"               — chega em C5
+        C5.acc C5 A4 F4
+        // "Titanium"           — D5 sustentado (nota mais alta e icônica)
+        Dh5.ten Rh
+
+        // segundo refrão — mais intenso, sobe ao E5
+        C5.acc Bb4 A4 G4
+        R G4 A4 C5
+        E5.acc D5 C5 Bb4
+        // resolve no F5 — pico do refrão
+        Fh5.ten Rh
+    }
+
+    drums {
+        kick:92 hihat:62+4ms snare:82+2ms hihat:57+7ms
+        kick:90 hihat:64 snare:80+3ms hihat:60+6ms
+        kick:92 hihat:62+5ms snare:82+2ms hihat:57+8ms
+        kick:90 hihat:64 snare:80+4ms hihat:60+5ms
+        kick:95 hihat:65+4ms snare:85+2ms hihat:60+7ms
+        kick:93 hihat:67 snare:83+3ms hihat:62+6ms
+        kick:95 hihat:65+5ms snare:85+2ms hihat:60+8ms
+        kick:93 hihat:67 snare:83+4ms hihat:62+5ms
+    }
+}
+
+
+// ================================================================
+// BUILDUP — Arpejos subindo, drums crescendo até o drop
+// ================================================================
+section buildup {
+    chords { F C Dm Bb F C Dm Bb }
+
+    bass { Fw2 Cw2 Dw2 Bbw2 Fw2 Cw2 Dw2 Bbw2 }
+
+    melody {
+        // arpejos subindo de oitava (4→5→6)
+        Fs4 As4 Cs5 Fs5  Fs4 As4 Cs5 Fs5  Fs4 As4 Cs5 Fs5  Fs4 As4 Cs5 Fs5
+        Cs5 Es5 Gs5 Cs6  Cs5 Es5 Gs5 Cs6  Cs5 Es5 Gs5 Cs6  Cs5 Es5 Gs5 Cs6
+        Ds5 Fs5 As5 Ds6  Ds5 Fs5 As5 Ds6  Ds5 Fs5 As5 Ds6  Ds5 Fs5 As5 Ds6
+        Bbs5 Ds6 Fs6 Bbs6  Bbs5 Ds6 Fs6 Bbs6  Bbs5 Ds6 Fs6 Bbs6  Bbs5 Ds6 Fs6 Bbs6
+
+        // segunda volta: acento explodindo no topo
+        Fs4.acc As4.acc Cs5.acc Fs5.acc  Fs4.acc As4.acc Cs5.acc Fs5.acc  Fs4.acc As4.acc Cs5.acc Fs5.acc  Fs4.acc As4.acc Cs5.acc Fs5.acc
+        Cs5.acc Es5.acc Gs5.acc Cs6.acc  Cs5.acc Es5.acc Gs5.acc Cs6.acc  Cs5.acc Es5.acc Gs5.acc Cs6.acc  Cs5.acc Es5.acc Gs5.acc Cs6.acc
+        Ds5.acc Fs5.acc As5.acc Ds6.acc  Ds5.acc Fs5.acc As5.acc Ds6.acc  Ds5.acc Fs5.acc As5.acc Ds6.acc  Ds5.acc Fs5.acc As5.acc Ds6.acc
+        Bbs5.acc Ds6.acc Fs6.acc Bbs6.acc  Bbs5.acc Ds6.acc Fs6.acc Bbs6.acc  Bbs5.acc Ds6.acc Fs6.acc Bbs6.acc  Bbs5.acc Ds6.acc Fs6.acc Bbs6.acc
+    }
+
+    // crescendo de velocity compasso a compasso
+    drums {
+        kick:82 hihat:55+4ms kick:78 hihat:50+7ms
+        kick:86 hihat:58+3ms kick:82 hihat:54+6ms
+        kick:90 hihat:62+4ms kick:86 hihat:58+5ms
+        kick:94 hihat:66+3ms kick:90 hihat:62+4ms
+        kick:94 snare:82+2ms kick:90 snare:77+3ms
+        kick:95 snare:84+2ms kick:92 snare:80+3ms
+        kick:98 snare:87+2ms kick:96 snare:83+2ms
+        kick:100 snare:90+2ms kick:100 snare:87+2ms
+    }
+}
+
+
+// ================================================================
+// DROP — Momento máximo
+// Bass staccato + synth lead poderoso + kick:100 em todo beat
+// ================================================================
+section drop {
+    chords { F C Dm Bb F C Dm Bb }
+
+    // Bass de drop: golpes curtos e agressivos com accent + staccato
+    bass {
+        F2.acc F2.stc F2.acc F2.stc
+        C2.acc C2.stc C2.acc C2.stc
+        D2.acc D2.stc D2.acc D2.stc
+        Bb2.acc Bb2.stc Bb2.acc Bb2.stc
+        F2.acc F2.stc F2 R
+        C2.acc C2.stc C2 R
+        D2.acc D2.stc D2 R
+        Bb2.acc Bb2.stc Bb2 R
+    }
+
+    melody {
+        // Synth lead — replica "You shoot me down" com potência
+        C5.acc Bb4 A4 G4
+        R G4 A4 Bb4
+        C5.acc C5 A4 F4
+        Dh5.ten Rh
+
+        // segundo ciclo: staccato agressivo + pico em F5
+        C5.acc C5.stc Bb4.stc Bb4.stc
+        G4.acc G4.stc A4.stc Bb4.stc
+        C5.acc D5 E5 F5
+        Fh5.ten Rh
+    }
+
+    // 4-on-the-floor máximo
+    drums {
+        kick:100 snare:92+2ms kick:100 snare:88+3ms
+        kick:100 snare:94+2ms kick:100 snare:90+3ms
+        kick:100 snare:92+2ms kick:100 snare:88+3ms
+        kick:100 snare:94+2ms kick:100 snare:90+3ms
+        kick:100 snare:92+2ms kick:100 snare:88+3ms
+        kick:100 snare:94+2ms kick:100 snare:90+3ms
+        kick:100 snare:92+2ms kick:100 snare:88+3ms
+        kick:100 snare:94+2ms kick:100 snare:90+3ms
+    }
+}
+
+
+// ================================================================
+// OUTRO — Breakdown emocional: só tenuto e fade nos drums
+// ================================================================
+section outro {
+    chords { F C Dm Bb }
+
+    bass { Fw2 Cw2 Dw2 Bbw2 }
+
+    melody {
+        // mínimas sustentadas com tenuto — atmosférico
+        Ch5.ten Ah4.ten
+        Gh4.ten Eh4.ten
+        Fh4.ten Ah4.ten
+        Dh5.ten Rh
+    }
+
+    // fade: velocity caindo até desaparecer
+    drums {
+        kick:65 hihat:42+4ms kick:55 hihat:38+7ms
+        kick:50 hihat:35+3ms kick:40 hihat:30+6ms
+        kick:35 hihat:28+4ms kick:27 hihat:22+5ms
+        kick:20 hihat:15+3ms kick:12 hihat:10+8ms
+    }
+}

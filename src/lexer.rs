@@ -2,7 +2,7 @@ use std::fmt;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Token {
-    // Keywords
+    // Keywords existentes
     Tempo,
     Scale,
     Section,
@@ -12,13 +12,32 @@ pub enum Token {
     Drums,
     Import,
     Transpose,
+    // Keywords Fase 2
+    Swing,
+    Adsr,
+    Volume,
+    Pan,
+    Reverb,
+    Delay,
+    Synth,
+    Repeat,
+    // Fase 4
+    Distortion,
+    Vibrato,
+    Tremolo,
+    Portamento,
     // Symbols
     LBrace,
     Minus,
     RBrace,
     Pipe,
+    LBracket,
+    RBracket,
+    Colon,
+    Eq,
     // Values
     Number(u32),
+    Float(f32),
     Ident(String),
     // Control
     Newline,
@@ -100,34 +119,69 @@ impl Lexer {
             }
             Some('{') => { self.advance(); Ok(Token::LBrace) }
             Some('}') => { self.advance(); Ok(Token::RBrace) }
+            Some('[') => { self.advance(); Ok(Token::LBracket) }
+            Some(']') => { self.advance(); Ok(Token::RBracket) }
             Some('|') => { self.advance(); Ok(Token::Pipe) }
+            Some(':') => { self.advance(); Ok(Token::Colon) }
+            Some('=') => { self.advance(); Ok(Token::Eq) }
             Some('-') => { self.advance(); Ok(Token::Minus) }
             Some(ch) if ch.is_ascii_digit() => {
                 let mut s = String::new();
                 while let Some(d) = self.peek() {
                     if d.is_ascii_digit() { s.push(d); self.advance(); } else { break; }
                 }
+                // float se seguido de '.' + dígito (ex: 0.5, 1.0)
+                // não captura '.' de notas como "C4.stc" pois idents começam com letra
+                if self.peek() == Some('.') {
+                    let tmp_pos = self.pos + 1;
+                    if let Some(&next) = self.input.get(tmp_pos) {
+                        if next.is_ascii_digit() {
+                            s.push('.');
+                            self.advance(); // consome '.'
+                            while let Some(d) = self.peek() {
+                                if d.is_ascii_digit() { s.push(d); self.advance(); } else { break; }
+                            }
+                            return Ok(Token::Float(s.parse().unwrap_or(0.0)));
+                        }
+                    }
+                }
                 Ok(Token::Number(s.parse().unwrap()))
             }
             Some(ch) if ch.is_alphabetic() || ch == '_' => {
                 let mut s = String::new();
                 while let Some(c) = self.peek() {
-                    if c.is_alphanumeric() || c == '_' || c == '#' || c == ':' {
+                    if c.is_alphanumeric() || c == '_' || c == '#' || c == ':' || c == '.' || c == '+'
+                        || c == '*' || c == '(' || c == ')' || c == ',' || c == '~' || c == '@' || c == '^' {
                         s.push(c); self.advance();
                     } else {
                         break;
                     }
                 }
-                Ok(match s.as_str() {
-                    "tempo"   => Token::Tempo,
-                    "scale"   => Token::Scale,
-                    "section" => Token::Section,
-                    "chords"  => Token::Chords,
-                    "bass"    => Token::Bass,
-                    "melody"  => Token::Melody,
-                    "drums"   => Token::Drums,
+                // Remove ':' no final para que "adsr:" e "adsr" sejam o mesmo token.
+                // Notas como "C4:80" não são afetadas (não batem em nenhum keyword).
+                let kw = s.trim_end_matches(':');
+                Ok(match kw {
+                    "tempo"     => Token::Tempo,
+                    "scale"     => Token::Scale,
+                    "section"   => Token::Section,
+                    "chords"    => Token::Chords,
+                    "bass"      => Token::Bass,
+                    "melody"    => Token::Melody,
+                    "drums"     => Token::Drums,
                     "import"    => Token::Import,
                     "transpose" => Token::Transpose,
+                    "swing"     => Token::Swing,
+                    "adsr"      => Token::Adsr,
+                    "volume"    => Token::Volume,
+                    "pan"       => Token::Pan,
+                    "reverb"    => Token::Reverb,
+                    "delay"     => Token::Delay,
+                    "synth"     => Token::Synth,
+                    "repeat"      => Token::Repeat,
+                    "distortion"  => Token::Distortion,
+                    "vibrato"     => Token::Vibrato,
+                    "tremolo"     => Token::Tremolo,
+                    "portamento"  => Token::Portamento,
                     _           => Token::Ident(s),
                 })
             }
@@ -179,8 +233,20 @@ mod tests {
 
     #[test]
     fn symbols_parsed() {
-        let tokens = lex_no_eof("{ } |");
-        assert_eq!(tokens, vec![Token::LBrace, Token::RBrace, Token::Pipe]);
+        let tokens = lex_no_eof("{ } | [ ] : =");
+        assert_eq!(tokens, vec![
+            Token::LBrace, Token::RBrace, Token::Pipe,
+            Token::LBracket, Token::RBracket, Token::Colon,
+            Token::Eq,
+        ]);
+    }
+
+    #[test]
+    fn tuplet_opener_tokenizes() {
+        let tokens = lex_no_eof("3:2[");
+        assert_eq!(tokens, vec![
+            Token::Number(3), Token::Colon, Token::Number(2), Token::LBracket,
+        ]);
     }
 
     #[test]

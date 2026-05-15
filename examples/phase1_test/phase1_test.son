@@ -1,0 +1,130 @@
+tempo 120
+scale C_major
+
+// ============================================================
+// phase1_test.son — Demonstração das features da Fase 1
+//
+// Testa:
+//   Semicolcheias  → sufixo  s     (0.25 beats)
+//   Pontuadas      → prefixo d     (1.5× duração)
+//   Staccato       → sufixo  .stc  (soa 50% do tempo)
+//   Accent         → sufixo  .acc  (velocity +20)
+//   Tenuto         → sufixo  .ten  (soa 100%)
+//   Drum velocity  → kick:80
+//   Drum timing    → hihat+5ms
+// ============================================================
+
+
+// =====================================================
+// SEÇÃO 1 — Groove
+// Foco: drums expressivos com velocity e micro-timing
+// Melodia simples para deixar os drums em destaque
+// =====================================================
+section groove {
+    chords { C G Am F }
+
+    bass { Cw2 Gw2 Aw2 Fw2 }
+
+    melody {
+        C4 E4 G4 C5
+        G4 B4 D5 G5
+        A4 C5 E5 A5
+        F4 A4 C5 F5
+    }
+
+    // Kick forte no 1, snare no 3
+    // Hi-hats com offsets humanizados (+4ms a +10ms)
+    // Velocidades variadas para criar dinâmica natural
+    drums {
+        kick:95 hihat:55+4ms snare:75 hihat:50+8ms
+        kick:88 hihat:60 snare:70+3ms hihat:45+10ms
+        kick:90 hihat:56+5ms snare:72 hihat:52+7ms
+        kick:85 hihat:62 snare:74+2ms hihat:48+9ms
+    }
+}
+
+
+// ======================================================
+// SEÇÃO 2 — Runs
+// Foco: semicolcheias em passagens rápidas
+//       e bass com notas pontuadas (bounce rítmico)
+// ======================================================
+section runs {
+    chords { C Am F G }
+
+    // Padrão dotted-quarter + eighth no bass = 2 beats/par
+    // Cd2 = C semínima pontuada  (1.5 beats)
+    // Ae2 = A colcheia           (0.5 beats)
+    bass {
+        Cd2 Ae2 Cd2 Ae2
+        Ad2 Ce3 Ad2 Ce3
+        Fd2 Ce3 Fd2 Ce3
+        Gd2 De3 Gd2 De3
+    }
+
+    melody {
+        // run ascendente em semicolcheias (= 1 beat total)
+        Cs4 Ds4 Es4 Fs4
+
+        // par pontuado: dotted quarter + eighth (= 2 beats)
+        Gd4 Ae4
+
+        // quatro semínimas normais
+        G4 A4 B4 C5
+
+        // run descendente em semicolcheias (= 1 beat)
+        Cs5 Bs4 As4 Gs4
+
+        // mínima + semínima pontuada
+        Ah4 Cd5 Re
+
+        // par dotted-eighth + sixteenth (= 1 beat × 2)
+        Gde4 Gs4 Gde4 Gs4
+
+        // fecha a frase numa mínima
+        Gh4
+    }
+
+    drums {
+        kick:90 hihat:55+5ms snare:70 hihat:50+8ms
+        kick:82 hihat:60 snare:68+4ms hihat:46+11ms
+        kick:88 hihat:56+4ms snare:72 hihat:52+7ms
+        kick:85 hihat:62 snare:74+3ms hihat:48+9ms
+    }
+}
+
+
+// =======================================================
+// SEÇÃO 3 — Expression
+// Foco: contraste entre articulações
+//   .stc = staccato  → soa secamente (50% do tempo)
+//   .acc = accent    → velocity +20, ataque forte
+//   .ten = tenuto    → sustenta 100%, conectado
+// =======================================================
+section expression {
+    chords { Am G F C }
+
+    bass { Aw2 Gw2 Fw2 Cw2 }
+
+    melody {
+        // staccato: notas curtas e secas sobre Am
+        A4.stc A4.stc C5.stc R
+
+        // accent: ataque agressivo sobre G
+        G4.acc B4.acc D5.acc R
+
+        // tenuto: linhas suaves e ligadas sobre F
+        F4.ten A4.ten C5.ten R
+
+        // mix: velocity explícita + articulação + nota pontuada
+        // Ad4.ten = A semínima pontuada (1.5 beats) com tenuto
+        E4.stc:60 C5.acc:100 Ad4.ten R
+    }
+
+    drums {
+        kick:92 hihat:58+4ms snare:78 hihat:52+8ms
+        kick:86 hihat:62 snare:72+5ms hihat:47+9ms
+        kick:90 hihat:56+6ms snare:76 hihat:50+7ms
+        kick:84 hihat:60 snare:74+3ms hihat:48+10ms
+    }
+}

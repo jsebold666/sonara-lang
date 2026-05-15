@@ -1,6 +1,6 @@
 use crate::ast::*;
 
-pub fn transpile(song: &Song) -> String {
+pub fn transpile(song: &Song) -> Result<String, String> {
     let mut out = String::new();
     let beat_dur = 60.0 / song.tempo as f32;
 
@@ -11,18 +11,17 @@ pub fn transpile(song: &Song) -> String {
     out.push_str("(\n");
     out.push_str(&format!("var beatDur = {}; // secs/quarter-note @ {} bpm\n\n", beat_dur, song.tempo));
 
-    // Compute section offsets in seconds
     let mut offset = 0.0f32;
     for section in &song.sections {
         let dur = section_duration(section, beat_dur);
         out.push_str(&format!("// ── section: {} (offset {:.2}s) ──\n", section.name, offset));
-        out.push_str(&section_routines(section, offset, beat_dur));
+        out.push_str(&section_routines(section, offset, beat_dur)?);
         out.push('\n');
         offset += dur;
     }
 
     out.push_str(")\n");
-    out
+    Ok(out)
 }
 
 fn synth_defs() -> String {
@@ -72,7 +71,7 @@ s.sync; // wait for defs to register before playing
 ".to_string()
 }
 
-fn section_routines(section: &Section, offset: f32, beat_dur: f32) -> String {
+fn section_routines(section: &Section, offset: f32, beat_dur: f32) -> Result<String, String> {
     let mut out = String::new();
 
     if !section.chords.is_empty() {
@@ -80,7 +79,7 @@ fn section_routines(section: &Section, offset: f32, beat_dur: f32) -> String {
         out.push_str("Routine({\n");
         out.push_str(&format!("    {:.3}.wait;\n", offset));
         for chord in &section.chords {
-            let chord_dur = beat_dur * 4.0;
+            let chord_dur = beat_dur * chord.beats;
             for midi in chord.to_midi_notes() {
                 let freq = midi_to_freq(midi);
                 out.push_str(&format!(
@@ -94,33 +93,53 @@ fn section_routines(section: &Section, offset: f32, beat_dur: f32) -> String {
     }
 
     if !section.bass.is_empty() {
+        let notes = flatten_tied_notes(&section.bass)?;
         out.push_str(&format!("// bass: {}\n", section.name));
         out.push_str("Routine({\n");
-        out.push_str(&format!("    {:.3}.wait;\n", offset));
-        for note in &section.bass {
-            let dur = beat_dur * note.duration.beats();
-            let freq = midi_to_freq(note.to_midi());
-            out.push_str(&format!(
-                "    Synth(\\sonaraBass, [\\freq, {:.2}, \\amp, 0.35, \\dur, {:.3}]);\n",
-                freq, dur
-            ));
-            out.push_str(&format!("    {:.3}.wait;\n", dur));
+        let first_wait = offset + notes[0].offset_ms / 1000.0;
+        out.push_str(&format!("    {:.3}.wait;\n", first_wait));
+        for (i, note) in notes.iter().enumerate() {
+            let dur = beat_dur * note.effective_beats();
+            if note.pitch != 'R' {
+                let freq = midi_to_freq(note.to_midi());
+                let snd = dur * note.sound_duration_factor();
+                out.push_str(&format!(
+                    "    Synth(\\sonaraBass, [\\freq, {:.2}, \\amp, 0.35, \\dur, {:.3}]);\n",
+                    freq, snd
+                ));
+            }
+            if i + 1 < notes.len() {
+                let gap = dur + (notes[i + 1].offset_ms - note.offset_ms) / 1000.0;
+                out.push_str(&format!("    {:.3}.wait;\n", gap));
+            } else {
+                out.push_str(&format!("    {:.3}.wait;\n", dur));
+            }
         }
         out.push_str("}).play;\n\n");
     }
 
     if !section.melody.is_empty() {
+        let notes = flatten_tied_notes(&section.melody)?;
         out.push_str(&format!("// melody: {}\n", section.name));
         out.push_str("Routine({\n");
-        out.push_str(&format!("    {:.3}.wait;\n", offset));
-        for note in &section.melody {
-            let dur = beat_dur * note.duration.beats();
-            let freq = midi_to_freq(note.to_midi());
-            out.push_str(&format!(
-                "    Synth(\\sonaraMelody, [\\freq, {:.2}, \\amp, 0.4, \\dur, {:.3}]);\n",
-                freq, dur
-            ));
-            out.push_str(&format!("    {:.3}.wait;\n", dur));
+        let first_wait = offset + notes[0].offset_ms / 1000.0;
+        out.push_str(&format!("    {:.3}.wait;\n", first_wait));
+        for (i, note) in notes.iter().enumerate() {
+            let dur = beat_dur * note.effective_beats();
+            if note.pitch != 'R' {
+                let freq = midi_to_freq(note.to_midi());
+                let snd = dur * note.sound_duration_factor();
+                out.push_str(&format!(
+                    "    Synth(\\sonaraMelody, [\\freq, {:.2}, \\amp, 0.4, \\dur, {:.3}]);\n",
+                    freq, snd
+                ));
+            }
+            if i + 1 < notes.len() {
+                let gap = dur + (notes[i + 1].offset_ms - note.offset_ms) / 1000.0;
+                out.push_str(&format!("    {:.3}.wait;\n", gap));
+            } else {
+                out.push_str(&format!("    {:.3}.wait;\n", dur));
+            }
         }
         out.push_str("}).play;\n\n");
     }
@@ -130,24 +149,24 @@ fn section_routines(section: &Section, offset: f32, beat_dur: f32) -> String {
         out.push_str("Routine({\n");
         out.push_str(&format!("    {:.3}.wait;\n", offset));
         for hit in &section.drums {
-            match hit {
-                DrumHit::Kick  => out.push_str("    Synth(\\sonaraKick);\n"),
-                DrumHit::Snare => out.push_str("    Synth(\\sonaraSnare);\n"),
-                DrumHit::HiHat => out.push_str("    Synth(\\sonaraHihat);\n"),
-                DrumHit::Rest  => {}
+            match hit.kind {
+                DrumKind::Kick  => out.push_str("    Synth(\\sonaraKick);\n"),
+                DrumKind::Snare => out.push_str("    Synth(\\sonaraSnare);\n"),
+                DrumKind::HiHat => out.push_str("    Synth(\\sonaraHihat);\n"),
+                DrumKind::Rest  => {}
             }
             out.push_str(&format!("    {:.3}.wait;\n", beat_dur));
         }
         out.push_str("}).play;\n\n");
     }
 
-    out
+    Ok(out)
 }
 
 fn section_duration(section: &Section, beat_dur: f32) -> f32 {
-    let chord_dur = section.chords.len() as f32 * beat_dur * 4.0;
-    let melody_dur: f32 = section.melody.iter().map(|n| beat_dur * n.duration.beats()).sum();
-    let bass_dur: f32 = section.bass.iter().map(|n| beat_dur * n.duration.beats()).sum();
+    let chord_dur: f32 = section.chords.iter().map(|c| c.beats * beat_dur).sum();
+    let melody_dur: f32 = section.melody.iter().map(|n| beat_dur * n.effective_beats()).sum();
+    let bass_dur: f32 = section.bass.iter().map(|n| beat_dur * n.effective_beats()).sum();
     let drum_dur = section.drums.len() as f32 * beat_dur;
     chord_dur.max(melody_dur).max(bass_dur).max(drum_dur)
 }
