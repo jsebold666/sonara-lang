@@ -1,0 +1,139 @@
+// progressive house groove — original, inspirado na estética late-2000s (ex.: deadmau5)
+// Não é uma transcrição de "Brazil"; melodia e linhas são novas para evitar cópia de obra protegida.
+
+tempo 128
+scale G_minor
+
+section intro {
+    repeat 2
+
+    chords {
+        synth pad
+        reverb 0.35
+    }
+    chords {
+        Gm | Eb | Bb | F
+    }
+
+    bass {
+        Gw2 Ebw2 Bbw2 Fw2
+    }
+
+    melody {
+        synth pluck
+        reverb 0.22
+    }
+    melody {
+        R D5.stc:72~12 R R
+        R Bb4.stc:68~10 R R
+        R G4.stc:70~12 R R
+        R A4.stc:65~10 R R
+    }
+
+    drums {
+        kick:78 hihat:44+6ms kick:62 hihat:40+9ms
+        kick:76 hihat:46+5ms kick:60 hihat:38+8ms
+        kick:78 hihat:44+7ms kick:62 hihat:40+6ms
+        kick:76 hihat:46+6ms kick:60 hihat:38+9ms
+    }
+}
+
+section main {
+    repeat 4
+
+    chords {
+        synth pad
+        reverb 0.28
+    }
+    chords {
+        Gm | Eb | Bb | F | Gm | Eb | Bb | F
+    }
+
+    bass {
+        G2*4 Eb2*4 Bb2*4 F2*4
+        G2*4 Eb2*4 Bb2*4 F2*4
+    }
+
+    melody {
+        synth pluck
+        reverb 0.18
+    }
+    melody {
+        D5.stc:95~8 R G4.stc:90~10 Bb4.stc:92~8
+        A4.stc:93~8 R G4.stc:88~10 A4.stc:90~8
+        Bb4.stc:96~8 R D5.stc:100~6 C5.stc:94~8
+        Bb4.stc:91~8 A4.stc:89~10 G4.stc:87~8 R
+        D5.stc:97~8 R G4.stc:91~10 Bb4.stc:93~8
+        A4.stc:94~8 R F4.stc:86~10 A4.stc:92~8
+        G4.stc:90~8 Bb4.stc:95~8 A4.stc:92~8 G4.stc:88~8
+        F4.stc:89~10 R G4.stc:93~8 Gh4.ten:85~12
+    }
+
+    drums {
+        kick:96 hihat:58+4ms snare:82+3ms hihat:54+7ms
+        kick:98 hihat:60+3ms snare:84+2ms hihat:56+6ms
+        kick:96 hihat:58+5ms snare:82+3ms hihat:54+8ms
+        kick:98 hihat:60+4ms snare:86+2ms hihat:56+5ms
+        kick:100 hihat:62+3ms snare:88+2ms hihat:58+6ms
+        kick:100 hihat:62+4ms snare:88+3ms hihat:58+7ms
+        kick:100 hihat:62+3ms snare:88+2ms hihat:58+6ms
+        kick:100 hihat:62+4ms snare:90+2ms hihat:58+5ms
+    }
+}
+
+section breakdown {
+    repeat 2
+
+    chords {
+        synth pad
+        reverb 0.45
+    }
+    chords {
+        Gm | Eb | Bb | F
+    }
+
+    bass {
+        G2.acc:80~5 G2.stc:75~8 Eb2.acc:78~5 Eb2.stc:72~8
+        Bb2.acc:79~5 Bb2.stc:74~8 F2.acc:77~5 F2.stc:71~8
+    }
+
+    melody {
+        synth pluck
+        reverb 0.25
+    }
+    melody {
+        D5.ten:78~10 Bh4.ten:74~10 G4.ten:72~10 F4.ten:70~10
+    }
+
+    drums {
+        kick:72 hihat:50+8ms kick:65 hihat:46+10ms
+        kick:70 hihat:48+7ms kick:63 hihat:44+9ms
+        kick:72 hihat:50+8ms kick:65 hihat:46+10ms
+        kick:68 hihat:46+7ms kick:60 hihat:42+9ms
+    }
+}
+
+section outro {
+    repeat 1
+
+    chords {
+        Gm | Eb | Bb | F
+    }
+
+    bass { Gw2 Ebw2 Bbw2 Fw2 }
+
+    melody {
+        synth pluck
+    }
+    melody {
+        D5.stc:68~10 R R Bb4.stc:62~10
+        A4.stc:60~10 Gh4.ten:58~12 Rh
+    }
+
+    drums {
+        kick:85 hihat:52+5ms snare:72+4ms hihat:48+8ms
+        kick:78 hihat:48+6ms snare:65+5ms hihat:44+9ms
+        kick:70 hihat:42+7ms snare:58+5ms hihat:38+8ms
+        kick:55 hihat:32+8ms snare:42+6ms hihat:28+10ms
+    }
+}

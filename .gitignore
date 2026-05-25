@@ -1,2 +1,9 @@
 /target
 .sonara/
+__MACOSX/
+.DS_Store
+.idea/
+.dev_bin
+.claude
+/bin
+bin/*

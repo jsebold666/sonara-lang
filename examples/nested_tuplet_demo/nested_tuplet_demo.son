@@ -1,0 +1,17 @@
+// nested_tuplet_demo.son — tupla externa 3:2 (duas batidas) com tupla interna 5:4 (cinco notas em quatro batidas) + duas semínimas
+tempo 120
+scale C_major
+
+section demo {
+    chords { C }
+
+    bass { Cw2 }
+
+    melody {
+        3:2[ 5:4[ C4 D4 E4 F4 G4 ] C4 C4 ]
+    }
+
+    drums {
+        kick snare kick snare
+    }
+}

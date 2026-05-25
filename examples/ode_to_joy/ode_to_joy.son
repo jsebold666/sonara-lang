@@ -1,0 +1,53 @@
+// Ode to Joy — L. van Beethoven (Symphony No. 9, 1824) — public domain
+// Tema principal no tom original (D maior).
+
+tempo 88
+scale D_major
+
+section theme {
+  repeat 2
+
+  chords {
+    D | D | A | A
+    D | A | D | A7
+    D | D | A | A
+    Bm | G | D | D
+  }
+
+  bass {
+    Dw2 Dw2 Aw2 Aw2
+    Dw2 Aw2 Dw2 Aw2
+    Dw2 Dw2 Aw2 Aw2
+    Bw2 Gw2 Dw2 Dw2
+  }
+
+  melody {
+    D4 D4 E4 F#4
+    F#4 E4 D4 C#4
+    B3 B3 C#4 D4
+    D4 C#4 Bh3
+    D4 D4 E4 F#4
+    F#4 E4 D4 C#4
+    B3 B3 C#4 D4
+    C#4 C#4 Bh3
+  }
+
+  drums {
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+    kick:72 hihat:48 snare:62 hihat:46
+  }
+}
